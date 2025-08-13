@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media Browser</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Media Browser</h1>
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search by tags or caption...">
+    <button onclick="searchMedia()">Search</button>
+</div>
+
+<div class="media-grid">
+    {% for item in media_items %}
+    <div class="media-item">
+        <h3>{{ item[5] }} - {{ item[8] }}</h3>
+        {% if item[2].endswith(('.jpg', '.png', '.jpeg')) %}
+        <img src="{{ item[2] }}" alt="{{ item[7] }}">
+        {% else %}
+        <div class="file-icon">{{ item[1] }}</div>
+        {% endif %}
+        <p>{{ item[7] }}</p>
+        <div class="tags">
+            {% for tag in item[10].split(',') %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    function searchMedia() {
+        const query = document.getElementById('search').value;
+        window.location.href = `/?search=${encodeURIComponent(query)}`;
+    }
+</script>
+</body>
+</html>
